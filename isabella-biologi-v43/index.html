@@ -1,0 +1,1011 @@
+<title>Matens kemi och matspjälkning</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap">
+<style>
+/* Layout: en smal kolumn, en sak i taget, stora tryckytor.
+   Valsedelns gult och blått bär färgen. Riksdagens 349 platser visar framstegen. */
+:root{
+  --bg:#EDF2F8; --card:#FFFFFF; --ink:#14213A; --muted:#536079; --line:#CBD6E4; --seat:#C6D2E2;
+  --sun:#FFC933; --sun-deep:#B67B00; --sun-soft:#FFF2C2; --on-sun:#14213A;
+  --sea:#1D56C4; --sea-soft:#DCE7FB; --on-sea:#FFFFFF;
+  --good:#17794B; --good-soft:#DAF2E5; --bad:#B93A22; --bad-soft:#FBE3DC;
+  --paper-blue:#A9C8F5; --paper-white:#FAFAF5;
+  --display:'Fredoka','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible',Verdana,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --card:#172238; --ink:#EDF2FA; --muted:#A5B2C9; --line:#31415F; --seat:#31415F;
+    --sun:#FFC933; --sun-deep:#FFC933; --sun-soft:#3A3111; --on-sun:#14213A;
+    --sea:#8CB2FF; --sea-soft:#1D2D52; --on-sea:#0E1626;
+    --good:#62D6A0; --good-soft:#12362A; --bad:#FF9A85; --bad-soft:#42211B;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --card:#172238; --ink:#EDF2FA; --muted:#A5B2C9; --line:#31415F; --seat:#31415F;
+  --sun:#FFC933; --sun-deep:#FFC933; --sun-soft:#3A3111; --on-sun:#14213A;
+  --sea:#8CB2FF; --sea-soft:#1D2D52; --on-sea:#0E1626;
+  --good:#62D6A0; --good-soft:#12362A; --bad:#FF9A85; --bad-soft:#42211B;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.5;margin:0}
+.wrap{max-width:640px;margin-inline:auto;padding-inline:16px;padding-block:20px 64px;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:2rem}
+h2{font-size:1.4rem}
+h3{font-size:1.15rem}
+p{margin:0}
+ol,ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.eyebrow{font-family:var(--display);font-weight:500;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:.95rem}
+.center{text-align:center}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack-s{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* Knappar */
+.btn{font-family:var(--display);font-weight:600;font-size:1.1rem;line-height:1.2;border:0;border-radius:14px;padding:14px 20px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;width:100%}
+.btn small{font-family:var(--body);font-weight:400;font-size:.9rem;opacity:.9}
+.btn-go{background:var(--sea);color:var(--on-sea)}
+.btn-sun{background:var(--sun);color:var(--on-sun)}
+.btn-quiet{background:var(--card);border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:not(:disabled):active{transform:translateY(1px)}
+.btn-link{background:none;border:0;padding:8px 0;min-height:44px;color:var(--sea);font-family:var(--display);font-weight:500;font-size:1rem;align-self:flex-start}
+.btn-las{background:none;border:2px solid var(--line);border-radius:99px;padding:6px 14px;min-height:40px;font-size:.95rem;color:var(--muted);align-self:flex-start}
+
+/* Startsidan */
+.hero{background:var(--card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.riksdag svg{display:block;width:100%;max-width:380px;margin-inline:auto;height:auto}
+.mandat{font-family:var(--display);font-weight:500;font-size:1.15rem;text-align:center}
+.mandat b{font-weight:600;font-size:1.7rem;font-variant-numeric:tabular-nums}
+.goal{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border-top:2px solid var(--line);padding-top:12px}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
+.dot.on{background:var(--sun);border-color:var(--sun-deep)}
+
+.del{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:2px solid transparent;border-radius:16px;padding:12px 14px;text-align:left;width:100%}
+.del:hover{border-color:var(--sea)}
+.sedel{width:42px;height:54px;border-radius:3px;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:1.3rem;color:var(--on-sun);box-shadow:0 0 0 1.5px var(--line)}
+.sedel.gul{background:var(--sun)}
+.sedel.bla{background:var(--paper-blue)}
+.sedel.vit{background:var(--paper-white)}
+.del-titel{font-family:var(--display);font-weight:600;font-size:1.1rem;line-height:1.2}
+.del-meta{font-size:.9rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--seat);overflow:hidden}
+.bar > i{display:block;height:100%;background:var(--sea);border-radius:99px}
+
+details.vuxna{background:var(--card);border-radius:16px;padding:14px 16px;font-size:1rem}
+details.vuxna summary{font-family:var(--display);font-weight:500;cursor:pointer}
+details.vuxna ul{list-style:disc;padding-left:20px;display:flex;flex-direction:column;gap:8px;margin-top:12px}
+details.vuxna .row{margin-top:14px}
+
+/* Delsidan */
+.steg{background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.runda{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:60px;text-align:left;width:100%}
+.runda:hover{border-color:var(--sea)}
+.runda-namn{font-family:var(--display);font-weight:500;line-height:1.2}
+.stars{display:inline-flex;gap:2px;flex:none}
+.stars svg{width:22px;height:22px}
+.stars.big svg{width:56px;height:56px}
+.stars .pa{fill:var(--sun);stroke:var(--sun-deep);stroke-width:1.2}
+.stars .av{fill:var(--seat);stroke:none}
+
+/* Quiz */
+.top{display:flex;align-items:center;gap:12px}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:1.3rem;line-height:1;display:grid;place-items:center}
+.top .bar{flex:1;height:12px}
+.top .count{font-variant-numeric:tabular-nums;font-size:.95rem;color:var(--muted);flex:none}
+.q{background:var(--card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.tips{font-size:.95rem;color:var(--muted)}
+.q-text{font-family:var(--display);font-weight:600;font-size:1.4rem;line-height:1.25;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opts.two{flex-direction:row}
+.opts.two .opt{justify-content:center;font-family:var(--display);font-weight:600;font-size:1.2rem}
+.opt{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 16px;min-height:56px;text-align:left;font-size:1.05rem;line-height:1.35;display:flex;align-items:center;gap:12px;width:100%;min-width:0;color:var(--ink)}
+.opt span{min-width:0;overflow-wrap:break-word;hyphens:manual}
+.opt:not(:disabled):hover{border-color:var(--sea)}
+.opt.sel{border-color:var(--sea);background:var(--sea-soft)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt.miss{border-color:var(--good);border-style:dashed}
+.opt:disabled{cursor:default}
+.opt .mark{margin-left:auto;flex:none;font-family:var(--display);font-weight:600;font-size:.9rem}
+.opt.ok .mark{color:var(--good)}
+.opt.no .mark{color:var(--bad)}
+.match{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px;align-items:start}
+.match .opt{font-size:.95rem;padding:10px 12px;min-height:68px}
+.placed{display:flex;flex-direction:column;gap:8px;counter-reset:steg}
+.placed li{counter-increment:steg;display:flex;gap:12px;align-items:center;border:2px solid var(--good);background:var(--good-soft);border-radius:14px;padding:10px 14px;font-size:1.05rem;line-height:1.35}
+.placed li::before{content:counter(steg);font-family:var(--display);font-weight:600;color:var(--good);flex:none}
+.fb{border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--good-soft)}
+.fb.no{background:var(--bad-soft)}
+.fb.ok h3{color:var(--good)}
+.fb.no h3{color:var(--bad)}
+
+/* Faktakort */
+.kort{background:var(--card);border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;min-height:300px}
+.kort b{font-weight:700}
+.knep{background:var(--sun-soft);border-radius:12px;padding:12px 14px;margin-top:auto}
+.knep-rubrik{font-family:var(--display);font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;display:block}
+.parti-topp{display:flex;align-items:center;gap:14px}
+.pchip{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;font-family:var(--display);font-weight:600;font-size:1.25rem}
+.fakta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px}
+.fakta dt{font-family:var(--display);font-weight:500;color:var(--muted);font-size:.95rem}
+.fakta dd{margin:0}
+.nav2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+
+/* Förklara själv */
+.recept{display:flex;flex-wrap:wrap;gap:6px 8px}
+.recept li{font-family:var(--display);font-weight:500;font-size:.9rem;background:var(--sea-soft);border-radius:99px;padding:4px 12px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:1rem;line-height:1.4;cursor:pointer}
+.check input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--sea)}
+.check span{min-width:0}
+.atip{background:var(--sea-soft);border-radius:12px;padding:12px 14px}
+.betyg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.betyg .btn{padding:12px 8px;font-size:1rem}
+
+.resultat{background:var(--card);border-radius:20px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Svit, XP, nivå och snabbrunda */
+.ikon{width:1.1em;height:1.1em;vertical-align:-.16em;fill:var(--sun);stroke:var(--sun-deep);stroke-width:1.2;flex:none}
+.status{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.chip{display:inline-block;font-family:var(--display);font-weight:500;font-size:.95rem;background:var(--sun-soft);border-radius:99px;padding:5px 12px;font-variant-numeric:tabular-nums}
+.chip b{font-weight:600}
+.chip .ikon{margin-right:3px}
+.chip.av{background:var(--bg);color:var(--muted)}
+.chip.av .ikon{fill:var(--seat);stroke:var(--muted)}
+.niva{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;font-family:var(--display);font-weight:500;font-variant-numeric:tabular-nums}
+.niva .bar > i{background:var(--sun)}
+.vinst{width:100%;align-items:center}
+.svit-chip{display:inline-flex;align-items:center;gap:2px;font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+.svit-chip[hidden]{display:none}
+.fest{font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--sun-deep);display:flex;align-items:center;gap:6px;animation:pop .45s both}
+.fb .fest{color:var(--ink)}
+.milstolpe{background:var(--sun);color:var(--on-sun);border-radius:16px;padding:14px 18px;width:100%;animation:pop .5s both}
+.resultat .riksdag{width:100%}
+.riksdag .ny{transform-box:fill-box;transform-origin:center;animation:pop .6s .3s both}
+.blitz-tal{font-family:var(--display);font-weight:600;font-size:4.5rem;line-height:1;color:var(--sea);font-variant-numeric:tabular-nums;animation:pop .5s both}
+.top .bar.blitz > i{transition:width .2s linear}
+.top.brad .bar.blitz > i{background:var(--bad)}
+.top.brad .count{color:var(--bad);font-weight:700}
+
+@keyframes skak{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes in{from{transform:translateY(8px)}to{transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.1);opacity:1}100%{transform:scale(1)}}
+@keyframes bump{50%{transform:scale(1.35)}}
+.skak,.opt.no{animation:skak .3s}
+.opt.ok,.placed li{animation:pop .3s}
+.bump{animation:bump .3s}
+.fb{animation:in .2s ease-out}
+.stars.big svg{animation:pop .4s both}
+.stars.big svg:nth-child(2){animation-delay:.15s}
+.stars.big svg:nth-child(3){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){*,*::before{animation:none!important;transition:none!important}}
+@media (max-width:420px){
+  h1{font-size:1.7rem}
+  .q{padding:16px}
+  .q-text{font-size:1.25rem}
+  .betyg{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+
+<main id="app" class="wrap" lang="sv"></main>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+/* Bellas biologiquiz. Källa: lärarens facit "Matens kemi och matspjälkning", 21 frågor.
+   Varje facitfråga finns med: 1–12 som rundefrågor, 13–21 som förklara själv.
+   Frågetyper: mc (rätt först), tf, multi (n första rätt), match, order (rätt ordning).
+*/
+const KONFIG = {
+  id: 'isabella-biologi-matspjalkning-v1',
+  elev: 'Bella',
+  amne: 'Matens kemi och matspjälkning',
+  matare: { antal: 100, mal: 50, enhet: 'tuggor', malNamn: 'halva måltiden', bild: 'En måltid på 100 tuggor' },
+  mjuka: ['bukspott|körteln', 'matspjälknings|systemet', 'matsmältnings|systemet', 'huvud|näringsämnen', 'närings|ämnen', 'närings|ämnet', 'kolhydrater|na', 'fullkorns|bröd', 'gluten|intolerans', 'laktos|intolerans', 'immun|försvar'],
+  vuxnaRubrik: 'För vuxna: så här förhåller sig quizet till facit',
+  vuxna: [
+    '<b>Alla 21 facitfrågor finns med.</b> Fråga 1–12 är rundefrågor, fråga 13–21 är förklara själv-uppgifter med facits punkter som kryssrutor.',
+    '<b>Fråga 6 och 19 säger olika:</b> fråga 6 ger ordningen mun – magsäck – tunntarm – tjocktarm – ändtarm och hoppar över <b>matstrupen</b>, men fråga 19 tar med den. Ordningsfrågan följer fråga 6, och förklaringen nämner att matstrupen ligger mellan munnen och magsäcken.',
+    '<b>Tunntarmen (fråga 10):</b> facit säger bara att den tar upp näring till blodet. Fråga 19 säger att maten också bryts ner färdigt där med enzymer och galla. Quizet har med båda.',
+    '<b>Tjocktarmen (fråga 12):</b> facit säger att vatten sugs upp. Fråga 19 lägger till att bakterier hjälper till. Quizet har med båda.',
+    '<b>Språk:</b> facits ”salivet” heter ”saliven” i quizet.',
+    'Inga siffror eller namn som kan ha ändrats sedan bladet skrevs, så det finns inget färskvarufel att rätta.'
+  ]
+};
+
+const DELAR = [
+  {
+    id: 'd1',
+    titel: 'Kroppens näringsämnen',
+    kort: [
+      { h: 'Tre huvudnäringsämnen', t: ['Kroppens tre huvudnäringsämnen är <b>kolhydrater</b>, <b>fett</b> och <b>proteiner</b>.', 'Dessutom behöver kroppen vitaminer, mineraler och fibrer.'], knep: 'KFP: Kolhydrater, Fett, Protein.' },
+      { h: 'Kolhydrater', t: ['Kolhydrater används främst till att <b>ge energi</b>.'], knep: 'Kolhydrater = kroppens bränsle.' },
+      { h: 'Fett', t: ['Fett består av <b>fettsyror och glycerol</b>.', 'Fett är en <b>energireserv</b>, skyddar organ, bygger <b>cellmembran</b> och hjälper kroppen att ta upp de fettlösliga vitaminerna <b>A, D, E och K</b>.'], knep: 'Fettlösliga vitaminer: A, D, E, K.' },
+      { h: 'Protein', t: ['Protein bygger upp kroppens <b>muskler och enzymer</b>, och även hormoner.', 'För lite protein länge gör att kroppen inte kan bygga det den behöver. Man kan bli trött och få sämre immunförsvar.'], knep: 'Protein = byggmaterial.' }
+    ],
+    rundor: [
+      { namn: 'De tre stora', q: [
+        { t: 'mc', q: 'Vad används kolhydrater främst till i kroppen?', a: ['Ge energi', 'Bygga muskler', 'Bilda enzymer', 'Skydda organen'], why: 'Kolhydrater används främst till att ge kroppen energi.' },
+        { t: 'mc', q: 'Vad består fett av?', a: ['Fettsyror och glycerol', 'Aminosyror', 'Stärkelse och socker', 'Vitaminer och mineraler'], why: 'Fett är uppbyggt av fettsyror och glycerol.' },
+        { t: 'mc', q: 'Vilket näringsämne bygger upp kroppens muskler och enzymer?', a: ['Protein', 'Kolhydrater', 'Fett', 'Fibrer'], why: 'Protein är kroppens byggmaterial: muskler, enzymer och hormoner.' },
+        { t: 'multi', q: 'Vilka tre är kroppens huvudnäringsämnen?', a: ['Kolhydrater', 'Fett', 'Proteiner', 'Fibrer', 'Vatten'], n: 3, why: 'Kroppens tre huvudnäringsämnen är kolhydrater, fett och proteiner.' }
+      ] },
+      { namn: 'Vad gör vad?', q: [
+        { t: 'match', q: 'Para ihop näringsämnet med vad det främst gör.', par: [['Kolhydrater', 'Ger energi'], ['Protein', 'Bygger muskler och enzymer'], ['Fett', 'Energireserv och skydd av organ']], why: 'Kolhydrater ger energi, protein bygger upp kroppen och fett är en energireserv som också skyddar organen.' },
+        { t: 'tf', q: 'Fett behövs för att kroppen ska kunna ta upp vitamin A, D, E och K.', c: true, why: 'A, D, E och K är fettlösliga vitaminer. Kroppen behöver fett för att ta upp dem.' },
+        { t: 'tf', q: 'Fett är bara onyttigt och kroppen behöver det inte.', c: false, why: 'Fett behövs som energireserv, för att skydda organ, bygga cellmembran och ta upp fettlösliga vitaminer.' }
+      ] }
+    ],
+    forklara: [
+      { q: 'Beskriv varför kroppen behöver fett trots att många tror att det är ”onyttigt”.', punkter: ['Fett är en energireserv.', 'Fett skyddar organen.', 'Fett bygger cellmembran.', 'Fett behövs för att ta upp de fettlösliga vitaminerna A, D, E och K.'], a: 'Räkna upp alla fyra uppgifterna. Nämn bokstäverna A, D, E och K, det visar att du kan detaljerna.' },
+      { q: 'Vad händer i kroppen om du äter för lite protein under lång tid?', punkter: ['Kroppen kan inte bygga upp muskler, enzymer och hormoner som den behöver.', 'Man kan bli trött.', 'Man kan få sämre immunförsvar.'], a: 'Börja med vad protein används till, alltså byggmaterial. Då blir det logiskt varför brist ger problem.' }
+    ]
+  },
+  {
+    id: 'd2',
+    titel: 'Kolhydrater, vitaminer och fibrer',
+    kort: [
+      { h: 'Snabba kolhydrater', t: ['Bryts ner <b>fort</b> och gör att blodsockret stiger snabbt.', 'Exempel: läsk och vitt bröd.'], knep: 'Snabbt in, snabbt slut.' },
+      { h: 'Långsamma kolhydrater', t: ['Bryts ner <b>långsamt</b> och ger jämn energi under längre tid.', 'Exempel: <b>fullkornsbröd</b> och pasta.'], knep: 'Fullkorn = full energi länge.' },
+      { h: 'Vitaminer', t: ['<b>Vitamin C:</b> immunförsvar och sårläkning.', '<b>Vitamin D:</b> skelettet och för att ta upp kalcium.', '<b>Vitamin A:</b> syn och hud.'], knep: 'C = immunförsvar och sår, D = skelett, A = syn.' },
+      { h: 'Fibrer', t: ['Fibrer ger ingen energi men hjälper <b>tarmarna att arbeta</b>.', 'De gör att man känner sig <b>mätt längre</b> och motverkar <b>förstoppning</b>.'], knep: 'Fibrer håller magen igång.' },
+      { h: 'Varierad kost', t: ['Ger kroppen <b>alla näringsämnen</b>: energi, byggmaterial, vitaminer och mineraler.', 'Äter man ensidigt riskerar man <b>brist</b>.'], knep: 'Blanda på tallriken.' }
+    ],
+    rundor: [
+      { namn: 'Snabbt eller långsamt', q: [
+        { t: 'mc', q: 'Vilket av följande livsmedel innehåller mycket långsamma kolhydrater?', a: ['Fullkornsbröd', 'Läsk', 'Vitt bröd', 'Godis'], why: 'Fullkornsbröd bryts ner långsamt och ger jämn energi länge.' },
+        { t: 'tf', q: 'Snabba kolhydrater gör att blodsockret stiger snabbt.', c: true, why: 'Snabba kolhydrater, som läsk och vitt bröd, bryts ner fort och höjer blodsockret snabbt.' },
+        { t: 'match', q: 'Para ihop livsmedlet med typen av kolhydrater.', par: [['Läsk', 'Snabba'], ['Fullkornsbröd', 'Långsamma']], why: 'Läsk och vitt bröd är snabba kolhydrater. Fullkornsbröd och pasta är långsamma.' }
+      ] },
+      { namn: 'Vitaminer och fibrer', q: [
+        { t: 'match', q: 'Para ihop vitaminet med vad det behövs till.', par: [['Vitamin C', 'Immunförsvar och sårläkning'], ['Vitamin D', 'Skelettet och upptag av kalcium'], ['Vitamin A', 'Syn och hud']], why: 'C hjälper immunförsvaret och sårläkning, D skelettet och kalciumupptaget, A synen och huden.' },
+        { t: 'tf', q: 'Fibrer ger kroppen mycket energi.', c: false, why: 'Fibrer ger ingen energi, men de hjälper tarmarna att arbeta och gör att man känner sig mätt längre.' },
+        { t: 'multi', q: 'Vilka två saker gör fibrer?', a: ['Gör att man känner sig mätt längre', 'Motverkar förstoppning', 'Ger mycket energi', 'Bygger muskler'], n: 2, why: 'Fibrer hjälper tarmarna att arbeta, ger mättnad längre och motverkar förstoppning.' }
+      ] }
+    ],
+    forklara: [
+      { q: 'Resonera: Varför är det bra att äta en varierad kost?', punkter: ['En varierad kost ger kroppen alla näringsämnen den behöver.', 'Energi från kolhydrater och fett.', 'Byggmaterial från proteiner.', 'Vitaminer och mineraler som behövs för kroppens funktioner.', 'Äter man ensidigt riskerar man brist på viktiga ämnen.'], a: '”Resonera” betyder att du förklarar varför. Använd ordet ”eftersom” och avsluta med vad som händer om man äter ensidigt.' },
+      { q: 'Förklara skillnaden mellan snabba och långsamma kolhydrater.', punkter: ['Snabba kolhydrater bryts ner fort och blodsockret stiger snabbt.', 'Exempel på snabba: läsk, vitt bröd.', 'Långsamma kolhydrater bryts ner långsamt och ger jämn energi under längre tid.', 'Exempel på långsamma: fullkornsbröd, pasta.'], a: 'Ge ett exempel på varje sort. Exempel visar att du förstår, inte bara kan orden.' },
+      { q: 'Ge exempel på en vitamin och förklara varför den är viktig för kroppen.', punkter: ['Vitamin C: behövs för immunförsvar och sårläkning.', 'Vitamin D: behövs för skelettet och för att ta upp kalcium.', 'Vitamin A: behövs för syn och hud.'], a: 'Det räcker med ett vitamin, men förklara tydligt vad det gör. Kan du två eller tre visar du mer.' },
+      { q: 'Varför är det viktigt att äta fibrer, även om de inte ger energi?', punkter: ['Fibrer hjälper tarmarna att arbeta.', 'Man känner sig mätt längre.', 'Fibrer motverkar förstoppning.'], a: 'Börja med att säga att fibrer inte ger energi, och förklara sedan varför de ändå behövs.' }
+    ]
+  },
+  {
+    id: 'd3',
+    titel: 'Matens väg genom kroppen',
+    kort: [
+      { h: 'Ordningen', t: ['Maten passerar <b>mun – magsäck – tunntarm – tjocktarm – ändtarm</b>.', 'Mellan munnen och magsäcken går maten genom <b>matstrupen</b>.'], knep: 'Mun, mage, tunn, tjock, ände.' },
+      { h: 'Munnen', t: ['Maten <b>tuggas sönder</b> och blandas med <b>saliv</b>.', 'I saliven finns enzymet <b>amylas</b>, som börjar bryta ner stärkelse.'], knep: 'Amylas i munnen bryter stärkelse.' },
+      { h: 'Magsäcken', t: ['<b>Magsaften</b> bryter ner proteiner och <b>dödar bakterier</b>.'], knep: 'Magsyra = protein och bakterier.' },
+      { h: 'Tunntarmen', t: ['Enzymer från bukspottkörteln och galla bryter ner maten till små molekyler.', 'Tunntarmen <b>tar upp näringsämnen till blodet</b>.'], knep: 'Tunntarmen = näring in i blodet.' },
+      { h: 'Tjocktarmen och ändtarmen', t: ['I tjocktarmen <b>sugs vatten upp</b>, och bakterier hjälper till.', 'Från ändtarmen lämnar resterna kroppen som avföring.'], knep: 'Tjock = vatten tillbaka.' },
+      { h: 'Hjälporganen', t: ['<b>Levern</b> och <b>bukspottkörteln</b> hjälper till med matspjälkningen, men maten passerar inte genom dem.'], knep: 'Lever och bukspott hjälper från sidan.' }
+    ],
+    rundor: [
+      { namn: 'Resan', q: [
+        { t: 'order', q: 'I vilken ordning passerar maten genom kroppen?', steg: ['Mun', 'Magsäck', 'Tunntarm', 'Tjocktarm', 'Ändtarm'], why: 'Mun, magsäck, tunntarm, tjocktarm, ändtarm. Matstrupen ligger mellan munnen och magsäcken.' },
+        { t: 'mc', q: 'Vad händer med maten i munnen?', a: ['Den blandas med saliv och tuggas sönder', 'Näringen tas upp till blodet', 'Vatten sugs upp', 'Proteinerna bryts ner av magsaft'], why: 'I munnen tuggas maten sönder och blandas med saliv.' },
+        { t: 'mc', q: 'Vilket enzym finns i saliven?', a: ['Amylas', 'Laktas', 'Galla', 'Magsaft'], why: 'Amylas finns i saliven och börjar bryta ner stärkelse.' },
+        { t: 'mc', q: 'Vad gör magsaften?', a: ['Bryter ner proteiner och dödar bakterier', 'Suger upp vatten', 'Tar upp näring till blodet', 'Bryter ner fibrer till energi'], why: 'Magsaften bryter ner proteiner och dödar bakterier.' }
+      ] },
+      { namn: 'Organens jobb', q: [
+        { t: 'mc', q: 'Vilken uppgift har tunntarmen?', a: ['Ta upp näringsämnen till blodet', 'Suga upp vatten', 'Döda bakterier', 'Tugga sönder maten'], why: 'Tunntarmen tar upp näringsämnena till blodet.' },
+        { t: 'multi', q: 'Vilka två organ hjälper till med matspjälkningen, men som maten inte passerar igenom?', a: ['Lever', 'Bukspottkörtel', 'Magsäck', 'Tunntarm'], n: 2, why: 'Levern och bukspottkörteln hjälper till, men maten åker inte igenom dem.' },
+        { t: 'mc', q: 'Vad händer i tjocktarmen?', a: ['Vatten sugs upp', 'Amylas bryter ner stärkelse', 'Magsaft bryter ner proteiner', 'Maten tuggas sönder'], why: 'I tjocktarmen sugs vatten upp, och bakterier hjälper till.' },
+        { t: 'match', q: 'Para ihop organet med vad som händer där.', par: [['Munnen', 'Tuggas och blandas med saliv'], ['Magsäcken', 'Magsaft bryter ner proteiner'], ['Tunntarmen', 'Näring tas upp till blodet'], ['Tjocktarmen', 'Vatten sugs upp']], why: 'Varje organ har sitt jobb på matens väg.' }
+      ] }
+    ],
+    forklara: [
+      { q: 'Beskriv vad som händer med en smörgås när den passerar genom hela matspjälkningssystemet.', punkter: ['Munnen: tuggas sönder, amylas börjar bryta ner stärkelse.', 'Matstrupen: maten förs vidare till magsäcken.', 'Magsäcken: magsaft bryter ner proteiner.', 'Tunntarmen: enzymer från bukspottkörteln och galla bryter ner maten till små molekyler, näring tas upp till blodet.', 'Tjocktarmen: vatten tas upp, bakterier hjälper till.', 'Ändtarmen: rester lämnar kroppen som avföring.'], a: 'Gå igenom organen i ordning och säg vad som händer i vart och ett. Glöm inte matstrupen.' }
+    ]
+  },
+  {
+    id: 'd4',
+    titel: 'Enzymer och när det inte fungerar',
+    kort: [
+      { h: 'Enzymer', t: ['Enzymer <b>påskyndar nedbrytningen</b> av stora molekyler (kolhydrater, fett, proteiner) till mindre delar som kroppen kan ta upp.', 'Utan enzymer skulle det gå för långsamt.'], knep: 'Enzymer = kroppens saxar som klipper snabbt.' },
+      { h: 'När det inte fungerar', t: ['Kroppen får svårt att ta upp näring. Det kan ge trötthet, viktnedgång eller sjukdom.', '<b>Glutenintolerans</b> skadar tarmen. <b>Laktosintolerans</b> beror på brist på enzymet <b>laktas</b>.'], knep: 'Laktas bryter laktos.' }
+    ],
+    rundor: [
+      { namn: 'Enzymer', q: [
+        { t: 'tf', q: 'Utan enzymer skulle nedbrytningen av maten gå för långsamt.', c: true, why: 'Enzymer påskyndar nedbrytningen av stora molekyler till mindre delar.' },
+        { t: 'mc', q: 'Vilket enzym saknas vid laktosintolerans?', a: ['Laktas', 'Amylas', 'Galla', 'Magsaft'], why: 'Laktosintolerans beror på brist på enzymet laktas.' },
+        { t: 'mc', q: 'Vad kan hända om matsmältningssystemet inte fungerar som det ska?', a: ['Kroppen får svårt att ta upp näring', 'Kroppen får mer energi', 'Man slutar behöva vitaminer', 'Maten passerar inte magsäcken'], why: 'Kroppen får svårt att ta upp näring, vilket kan ge trötthet, viktnedgång eller sjukdom.' }
+      ] }
+    ],
+    forklara: [
+      { q: 'Förklara varför enzymer är viktiga i matspjälkningen.', punkter: ['Enzymer påskyndar nedbrytningen av stora molekyler: kolhydrater, fett och proteiner.', 'De bryts ner till mindre delar som kroppen kan ta upp.', 'Utan enzymer skulle processen gå för långsamt.'], a: 'Ge gärna ett exempel, till exempel amylas i saliven som bryter ner stärkelse.' },
+      { q: 'Vad händer om matsmältningssystemet inte fungerar som det ska? Ge ett exempel.', punkter: ['Kroppen får svårt att ta upp näring.', 'Det kan leda till trötthet, viktnedgång eller sjukdom.', 'Exempel: glutenintolerans (skadar tarmen) eller laktosintolerans (brist på enzymet laktas).'], a: 'Frågan ber om ett exempel. Förklara vad som går fel i ditt exempel, inte bara vad det heter.' }
+    ]
+  }
+];
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const app = document.getElementById('app');
+  /* Allt ämnesspecifikt kommer från KONFIG i data.js. */
+  const K = Object.assign({ id: 'quiz-v1', elev: '', amne: '', mjuka: [], vuxna: [], vuxnaRubrik: 'För vuxna: det här är ändrat mot instuderingsbladet' }, typeof KONFIG === 'object' ? KONFIG : {});
+  const M = Object.assign({ antal: 100, mal: 50, enhet: 'poäng', malNamn: 'halvvägs', bild: 'Halvcirkel med 100 platser' }, K.matare || {});
+  const KEY = K.id;
+  /* xp, dagar (dagar i rad) och best (rekord) är nya. Äldre sparningar saknar dem och får nollor. */
+  function nyttS() { return { stars: {}, ex: {}, miss: {}, day: { d: '', n: 0 }, xp: 0, dagar: { d: '', n: 0 }, best: { svit: 0, blitz: 0 } }; }
+  let S = nyttS();
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && typeof p === 'object') {
+        S.stars = p.stars || {}; S.ex = p.ex || {}; S.miss = p.miss || {}; S.day = p.day || S.day;
+        S.xp = +p.xp || 0; if (p.dagar && p.dagar.d) S.dagar = p.dagar; if (p.best) Object.assign(S.best, p.best);
+      }
+    }
+  } catch (e) { /* utan sparning fungerar sidan ändå */ }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ok */ } }
+  function dagStr(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function idag() { return dagStr(new Date()); }
+  function igar() { const d = new Date(); d.setDate(d.getDate() - 1); return dagStr(d); }
+  /* Dagar i rad: räknas upp första gången man blir klar med något en ny dag. */
+  function dagSvit() { const t = idag(); if (S.dagar.d === t) return false; S.dagar = { d: t, n: S.dagar.d === igar() ? S.dagar.n + 1 : 1 }; return true; }
+  function aktivSvit() { return S.dagar.d === idag() || S.dagar.d === igar() ? S.dagar.n : 0; }
+  /* XP och nivåer: nivå n kräver 100·n XP till nästa. */
+  function niva(xp) { let n = 1, krav = 100; while (xp >= krav) { xp -= krav; n++; krav = 100 * n; } return { n: n, i: xp, krav: krav }; }
+  /* Ljud (av som standard) och vibration gäller hela enheten, inte ett visst quiz. */
+  const PKEY = 'quizmotor-installningar';
+  const PREF = { ljud: false, vib: true };
+  try { Object.assign(PREF, JSON.parse(localStorage.getItem(PKEY)) || {}); } catch (e) { /* ok */ }
+  function dagKoll() { if (!S.day || S.day.d !== idag()) S.day = { d: idag(), n: 0 }; }
+  dagKoll();
+
+  const ALLA = [];
+  DELAR.forEach(function (d, di) {
+    d.nr = di + 1;
+    d.rundor.forEach(function (r, ri) {
+      r.id = d.id + 'r' + ri; r.del = d;
+      r.q.forEach(function (q, qi) { q.id = r.id + 'q' + qi; ALLA.push(q); });
+    });
+    d.forklara.forEach(function (f, fi) { f.id = d.id + 'f' + fi; f.del = d; });
+  });
+  const RUNDOR = DELAR.reduce(function (a, d) { return a.concat(d.rundor); }, []);
+  const FORKLARA = DELAR.reduce(function (a, d) { return a.concat(d.forklara); }, []);
+  const DAGSMAL = 3;
+  const TAL = ['noll', 'ett', 'två', 'tre', 'fyra', 'fem', 'sex'];
+
+  /* ───── Hjälpfunktioner ───── */
+  function el(tag, props, kids) {
+    const e = document.createElement(tag);
+    if (props) for (const k in props) {
+      const v = props[k];
+      if (v == null || v === false) continue;
+      if (k === 'class') e.className = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? '' : v);
+    }
+    if (kids != null) (Array.isArray(kids) ? kids : [kids]).forEach(function (c) {
+      if (c == null || c === false) return;
+      e.append(c.nodeType ? c : document.createTextNode(String(c)));
+    });
+    return e;
+  }
+  function blanda(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  let fxNr = 0;
+  function show(nodes) {
+    tyst(); fxNr++;
+    try { const c = document.getElementById('fx'); c.getContext('2d').clearRect(0, 0, c.width, c.height); } catch (e) { /* ok */ }
+    app.replaceChildren.apply(app, nodes.filter(Boolean));
+    window.scrollTo(0, 0);
+  }
+  function ren(html) { return String(html).replace(/<[^>]+>/g, ''); }
+  /* Långa sammansatta ord får ett mjukt bindestreck så de bryts snyggt i smala knappar. */
+  const MJUK = {};
+  K.mjuka.forEach(function (w) { MJUK[w.replace('|', '')] = w.replace('|', '\u00AD'); });
+  function mjuk(txt) { return String(txt).replace(/[A-Za-zÅÄÖåäöé]+/g, function (w) { return MJUK[w] || w; }); }
+  function skak(b) { b.classList.add('skak'); setTimeout(function () { b.classList.remove('skak'); }, 350); }
+
+  const STJ = 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z';
+  function stjarnor(n, stor) {
+    let s = '';
+    for (let i = 0; i < 3; i++) s += '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="' + (i < n ? 'pa' : 'av') + '" d="' + STJ + '"/></svg>';
+    return el('span', { class: 'stars' + (stor ? ' big' : ''), html: s, role: 'img', 'aria-label': n + ' av 3 stjärnor' });
+  }
+
+  const ELD = '<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg>';
+  const BLIXT = '<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>';
+  function chip(html, extra) { return el('span', { class: 'chip' + (extra ? ' ' + extra : ''), html: html }); }
+  function bump(e) { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
+  let AC = null;
+  function ljud(typ) {
+    if (!PREF.ljud) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      ({ ratt: [660, 880], fel: [196], fest: [523, 659, 784, 1047] })[typ].forEach(function (f, i) {
+        const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + i * 0.08;
+        o.type = typ === 'fel' ? 'triangle' : 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+        o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.18);
+      });
+    } catch (e) { /* inget ljud */ }
+  }
+  function vib(m) { if (PREF.vib && navigator.vibrate) { try { navigator.vibrate(m); } catch (e) { /* ok */ } } }
+  function respons(ratt, fest) { if (fest) { ljud('fest'); vib([15, 40, 15]); } else if (ratt) { ljud('ratt'); vib(12); } else { ljud('fel'); vib([30, 40, 30]); } }
+  function nivaRad() {
+    const nv = niva(S.xp);
+    return el('div', { class: 'niva' }, [el('span', { html: 'Nivå <b>' + nv.n + '</b>' }), el('span', { class: 'bar' }, el('i', { style: 'width:' + Math.round(100 * nv.i / nv.krav) + '%' })), el('span', { class: 'small muted', text: nv.i + ' / ' + nv.krav + ' XP' })]);
+  }
+  /* Det man vann: XP, längsta svit, dagar i rad och ny nivå. Delas av resultatsidorna. */
+  function vinster(xp, basta, nySvit, nyDag, nyNiva) {
+    return el('div', { class: 'stack-s vinst' }, [
+      el('div', { class: 'status' }, [
+        xp ? chip('<b>+' + xp + '</b> XP') : null,
+        basta >= 2 ? chip(ELD + ' <b>' + basta + '</b> rätt i rad' + (nySvit ? ' · nytt rekord!' : '')) : null,
+        nyDag && S.dagar.n > 1 ? chip(ELD + ' Dag <b>' + S.dagar.n + '</b> i rad') : null
+      ]),
+      nyNiva ? el('p', { class: 'fest', text: 'Ny nivå! Du är nu på nivå ' + niva(S.xp).n + '.' }) : null,
+      nivaRad()
+    ]);
+  }
+
+  function poang() {
+    let s = 0, max = 0;
+    RUNDOR.forEach(function (r) { max += 3; s += S.stars[r.id] || 0; });
+    FORKLARA.forEach(function (f) { max += 2; s += S.ex[f.id] || 0; });
+    return { s: s, max: max, mandat: Math.round(M.antal * s / max) };
+  }
+  function delPoang(d) {
+    let s = 0, max = 0;
+    d.rundor.forEach(function (r) { max += 3; s += S.stars[r.id] || 0; });
+    d.forklara.forEach(function (f) { max += 2; s += S.ex[f.id] || 0; });
+    return { s: s, max: max };
+  }
+
+  /* Mätaren: M.antal platser i en halvcirkel. Fylls från vänster. */
+  function riksdagSvg(n, fran) {
+    if (fran == null) fran = n;
+    const rows = 9, r0 = 52, dr = 10.5, cx = 150, cy = 150, seats = [];
+    const radii = []; for (let i = 0; i < rows; i++) radii.push(r0 + i * dr);
+    const sum = radii.reduce(function (a, b) { return a + b; }, 0);
+    const counts = radii.map(function (r) { return Math.round(M.antal * r / sum); });
+    counts[rows - 1] += M.antal - counts.reduce(function (a, b) { return a + b; }, 0);
+    radii.forEach(function (r, i) {
+      for (let k = 0; k < counts[i]; k++) {
+        const a = Math.PI - Math.PI * (k + 0.5) / counts[i];
+        seats.push({ a: a, x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) });
+      }
+    });
+    seats.sort(function (p, q) { return q.a - p.a; });
+    let out = '<svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg">';
+    seats.forEach(function (s, i) {
+      out += '<circle cx="' + s.x.toFixed(1) + '" cy="' + s.y.toFixed(1) + '" r="3.1" fill="' + (i < fran ? 'var(--sea)' : i < n ? 'var(--sun)" class="ny' : 'var(--seat)') + '"/>';
+    });
+    out += '<line x1="150" y1="14" x2="150" y2="100" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" fill="none"/>';
+    out += '<text x="150" y="9" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--display)">' + M.mal + ' = ' + M.malNamn + '</text>';
+    return out + '</svg>';
+  }
+
+  function malRad() {
+    const kids = [el('span', { class: 'small', text: 'Dagens mål: ' + DAGSMAL + ' rundor' })];
+    for (let i = 0; i < DAGSMAL; i++) kids.push(el('span', { class: 'dot' + (i < S.day.n ? ' on' : '') }));
+    if (S.day.n >= DAGSMAL) kids.push(el('span', { class: 'small', text: 'Klart för idag!' }));
+    return el('div', { class: 'goal', role: 'img', 'aria-label': 'Dagens mål: ' + Math.min(S.day.n, DAGSMAL) + ' av ' + DAGSMAL + ' rundor klara' }, kids);
+  }
+
+  /* ───── Uppläsning ───── */
+  const kanLasa = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  function tyst() { if (kanLasa) { try { window.speechSynthesis.cancel(); } catch (e) { /* ok */ } } }
+  function lasKnapp(text) {
+    if (!kanLasa) return null;
+    const b = el('button', { class: 'btn-las', type: 'button', onclick: function () {
+      try {
+        const roster = window.speechSynthesis.getVoices();
+        const sv = roster.filter(function (v) { return /^sv/i.test(v.lang); })[0];
+        if (roster.length && !sv) { b.textContent = 'Ingen svensk röst på den här enheten'; b.disabled = true; return; }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(typeof text === 'function' ? text() : text);
+        u.lang = 'sv-SE'; u.rate = 0.92; if (sv) u.voice = sv;
+        window.speechSynthesis.speak(u);
+      } catch (e) { b.hidden = true; }
+    } }, 'Läs upp');
+    return b;
+  }
+
+  /* ───── Konfetti ───── */
+  function konfetti(antal) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = document.getElementById('fx'); if (!c || !c.getContext) return;
+    const ctx = c.getContext('2d'); const w = c.width = window.innerWidth, h = c.height = window.innerHeight;
+    const farg = ['#FFC933', '#1D56C4', '#A9C8F5', '#FAFAF5'];
+    const bitar = []; for (let i = 0; i < (antal || 70); i++) bitar.push({ x: w / 2, y: h * 0.35, vx: (Math.random() - 0.5) * 12, vy: -Math.random() * 11 - 3, s: 5 + Math.random() * 6, f: farg[i % 4], r: Math.random() * 6 });
+    const start = performance.now(), nr = fxNr;
+    (function tick(t) {
+      if (nr !== fxNr) return;
+      const dt = t - start; ctx.clearRect(0, 0, w, h);
+      if (dt > 1600) return;
+      bitar.forEach(function (b) { b.x += b.vx; b.y += b.vy; b.vy += 0.4; b.r += 0.2; ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.globalAlpha = Math.max(0, 1 - dt / 1600); ctx.fillStyle = b.f; ctx.fillRect(-b.s / 2, -b.s / 3, b.s, b.s * 0.66); ctx.restore(); });
+      requestAnimationFrame(tick);
+    })(start);
+  }
+
+  /* ───── Startsidan ───── */
+  function hem() {
+    dagKoll();
+    const p = poang();
+    const nasta = RUNDOR.filter(function (r) { return !(S.stars[r.id] > 0); })[0];
+    const missar = ALLA.filter(function (q) { return S.miss[q.id]; });
+    const kvarEx = FORKLARA.filter(function (f) { return (S.ex[f.id] || 0) < 2; }).length;
+    const sedelFarg = ['gul', 'bla', 'vit'];
+
+    const delar = DELAR.map(function (d, i) {
+      const dp = delPoang(d);
+      return el('li', null, el('button', { class: 'del', type: 'button', onclick: function () { delSida(d); } }, [
+        el('span', { class: 'sedel ' + sedelFarg[i % 3], 'aria-hidden': 'true', text: d.nr }),
+        el('span', { class: 'stack-s' }, [
+          el('span', { class: 'del-titel', text: d.titel }),
+          el('span', { class: 'bar' }, el('i', { style: 'width:' + Math.round(100 * dp.s / dp.max) + '%' })),
+          el('span', { class: 'del-meta' }, [el('span', { text: d.rundor.length + ' rundor' }), el('span', { text: Math.round(100 * dp.s / dp.max) + ' % klart' })])
+        ])
+      ]));
+    });
+
+    const nollBox = el('div', { class: 'row' });
+    function nollKnapp() {
+      nollBox.replaceChildren(el('button', { class: 'btn btn-quiet', type: 'button', onclick: function () {
+        nollBox.replaceChildren(
+          el('button', { class: 'btn btn-quiet', type: 'button', onclick: function () { S = nyttS(); S.day.d = idag(); save(); hem(); } }, 'Ja, börja om från noll'),
+          el('button', { class: 'btn btn-quiet', type: 'button', onclick: nollKnapp }, 'Avbryt')
+        );
+      } }, 'Nollställ alla stjärnor'));
+    }
+    nollKnapp();
+
+    show([
+      el('header', { class: 'stack-s' }, [
+        el('p', { class: 'eyebrow', text: K.amne }),
+        el('h1', { text: K.elev ? 'Hej ' + K.elev + '!' : 'Hej!' }),
+        el('p', { class: 'muted', text: 'Korta rundor. En sak i taget. Det du missar kommer tillbaka tills det sitter.' })
+      ]),
+      el('section', { class: 'hero' }, [
+        el('div', { class: 'riksdag', html: riksdagSvg(p.mandat), role: 'img', 'aria-label': M.bild + '. ' + p.mandat + ' av ' + M.antal + ' är fyllda.' }),
+        el('p', { class: 'mandat', html: 'Du har vunnit <b>' + p.mandat + '</b> av ' + M.antal + ' ' + M.enhet }),
+        el('p', { class: 'muted small center', text: p.mandat >= M.antal ? 'Alla ' + M.antal + ' är dina. Du kan det här!' : p.mandat >= M.mal ? 'Du har nått ' + M.malNamn + '! Fortsätt tills alla ' + M.antal + ' är dina.' : (M.mal - p.mandat) + ' ' + M.enhet + ' kvar till ' + M.malNamn + '. Varje stjärna ger nya ' + M.enhet + '.' }),
+        malRad(),
+        statusRad()
+      ]),
+      nasta
+        ? el('button', { class: 'btn btn-go', type: 'button', onclick: function () { startRunda(nasta); } }, [el('span', { text: 'Starta nästa runda' }), el('small', { text: 'Del ' + nasta.del.nr + ' · ' + nasta.namn })])
+        : el('button', { class: 'btn btn-go', type: 'button', onclick: blandat }, [el('span', { text: 'Kör ett blandat prov' }), el('small', { text: 'Alla rundor är klara. 10 blandade frågor.' })]),
+      el('section', { class: 'stack' }, [el('h2', { text: (['', 'En del', 'Två delar', 'Tre delar', 'Fyra delar', 'Fem delar', 'Sex delar', 'Sju delar', 'Åtta delar', 'Nio delar', 'Tio delar'][DELAR.length] || DELAR.length + ' delar') }), el('ol', { class: 'stack' }, delar)]),
+      el('section', { class: 'stack' }, [
+        el('h2', { text: 'Extra träning' }),
+        BLITZ.length ? el('button', { class: 'btn btn-quiet', type: 'button', onclick: snabbrunda }, [el('span', { html: BLIXT + ' Snabbrunda' }), el('small', { text: BLITZTID + ' sekunder. ' + (S.best.blitz ? 'Ditt rekord: ' + S.best.blitz + ' rätt' : 'Hur många hinner du?') })]) : null,
+        el('button', { class: 'btn btn-sun', type: 'button', onclick: function () { forklaraSida(FORKLARA.slice().sort(function (a, b) { return (S.ex[a.id] || 0) - (S.ex[b.id] || 0); }), 0, hem); } }, [el('span', { text: 'Förklara själv' }), el('small', { text: kvarEx ? kvarEx + ' av ' + FORKLARA.length + ' instuderingsfrågor kvar att lära dig' : 'Du kan alla ' + FORKLARA.length + ' instuderingsfrågor' })]),
+        el('button', { class: 'btn btn-quiet', type: 'button', onclick: blandat }, [el('span', { text: 'Blandat prov' }), el('small', { text: '10 blandade frågor' })]),
+        el('button', { class: 'btn btn-quiet', type: 'button', disabled: !missar.length, onclick: function () { korRunda({ rubrik: 'Träna på missar', qs: blanda(missar).slice(0, 8), tillbaka: hem }); } }, [el('span', { text: 'Träna på missar' }), el('small', { text: missar.length ? (missar.length === 1 ? '1 fråga väntar' : missar.length + ' frågor väntar') : 'Inga missar just nu' })]),
+        el('div', { class: 'row' }, [vaxel('Ljud', 'ljud'), 'vibrate' in navigator ? vaxel('Vibration', 'vib') : null])
+      ]),
+      el('details', { class: 'vuxna' }, [
+        el('summary', { text: K.vuxna.length ? K.vuxnaRubrik : 'För vuxna' }),
+        K.vuxna.length ? el('ul', { html: K.vuxna.map(function (x) { return '<li>' + x + '</li>'; }).join('') }) : null,
+        nollBox
+      ])
+    ]);
+  }
+
+  function statusRad() {
+    const ds = aktivSvit(), idagKlar = S.dagar.d === idag();
+    return el('div', { class: 'status' }, [
+      chip(ELD + ' ' + (ds ? '<b>' + ds + '</b> ' + (ds === 1 ? 'dag' : 'dagar') + ' i rad' + (idagKlar ? '' : ' · kör idag!') : 'Starta en svit idag'), ds ? '' : 'av'),
+      S.best.svit >= 3 ? chip('Rekord: <b>' + S.best.svit + '</b> rätt i rad') : null,
+      nivaRad()
+    ]);
+  }
+  function vaxel(namn, nyckel) {
+    const text = function () { return namn + ': ' + (PREF[nyckel] ? 'på' : 'av'); };
+    const b = el('button', { class: 'btn-las', type: 'button', 'aria-pressed': String(PREF[nyckel]), onclick: function () {
+      PREF[nyckel] = !PREF[nyckel];
+      try { localStorage.setItem(PKEY, JSON.stringify(PREF)); } catch (e) { /* ok */ }
+      b.setAttribute('aria-pressed', String(PREF[nyckel])); b.textContent = text();
+      if (PREF[nyckel]) { if (nyckel === 'ljud') ljud('ratt'); else vib(20); }
+    } }, text());
+    return b;
+  }
+
+  function blandat() { korRunda({ rubrik: 'Blandat prov', qs: blanda(ALLA).slice(0, 10), tillbaka: hem }); }
+
+  /* ───── En del ───── */
+  function delSida(d) {
+    const kanEx = d.forklara.filter(function (f) { return S.ex[f.id] === 2; }).length;
+    show([
+      el('button', { class: 'btn-link', type: 'button', onclick: hem }, '← Alla delar'),
+      el('header', { class: 'stack-s' }, [el('p', { class: 'eyebrow', text: 'Del ' + d.nr }), el('h1', { text: d.titel })]),
+      el('section', { class: 'steg' }, [
+        el('h2', { text: '1. Läs korten' }),
+        el('p', { class: 'muted small', text: d.kort.length + ' korta kort med minnesknep. Tar några minuter.' }),
+        el('button', { class: 'btn btn-quiet', type: 'button', onclick: function () { kortSida(d, 0); } }, 'Öppna korten')
+      ]),
+      el('section', { class: 'steg' }, [
+        el('h2', { text: '2. Kör rundorna' }),
+        el('p', { class: 'muted small', text: 'Tre stjärnor om du klarar alla frågor på första försöket.' }),
+        el('ol', { class: 'stack' }, d.rundor.map(function (r) {
+          return el('li', null, el('button', { class: 'runda', type: 'button', onclick: function () { startRunda(r); } }, [
+            el('span', { class: 'stack-s' }, [el('span', { class: 'runda-namn', text: r.namn }), el('span', { class: 'muted small', text: r.q.length + ' frågor' })]),
+            stjarnor(S.stars[r.id] || 0)
+          ]));
+        }))
+      ]),
+      el('section', { class: 'steg' }, [
+        el('h2', { text: '3. Förklara själv' }),
+        el('p', { class: 'muted small', text: 'Frågorna från instuderingsbladet. Här tränar du på att förklara med egna ord. Du kan ' + kanEx + ' av ' + d.forklara.length + '.' }),
+        el('button', { class: 'btn btn-sun', type: 'button', onclick: function () { forklaraSida(d.forklara, 0, function () { delSida(d); }); } }, 'Träna på instuderingsfrågorna')
+      ])
+    ]);
+  }
+
+  /* ───── Faktakort ───── */
+  function kortSida(d, i) {
+    const k = d.kort[i];
+    let kort, lasText;
+    if (k.profil) {
+      /* Profilkort: en sak med ett märke och några etikett/värde-rader (parti, grundämne, land, person ...) */
+      const p = k.profil;
+      kort = el('article', { class: 'kort' }, [
+        el('div', { class: 'parti-topp' }, [
+          el('span', { class: 'pchip', style: 'background:' + (p.bg || 'var(--sea)') + ';color:' + (p.fg || 'var(--on-sea)'), text: p.chip }),
+          el('h2', { text: p.rubrik })
+        ]),
+        el('dl', { class: 'fakta' }, p.rader.reduce(function (acc, r) { return acc.concat([el('dt', { text: r[0] }), el('dd', { text: r[1] })]); }, []))
+      ].concat(p.knep ? [el('p', { class: 'knep' }, [el('span', { class: 'knep-rubrik', text: 'Minnesknep' }), p.knep])] : []));
+      lasText = p.rubrik + '. ' + p.rader.map(function (r) { return r[0] + ': ' + r[1]; }).join('. ') + (p.knep ? '. Minnesknep: ' + p.knep : '');
+    } else {
+      kort = el('article', { class: 'kort' }, [el('h2', { text: k.h })]
+        .concat(k.t.map(function (t) { return el('p', { html: t }); }))
+        .concat(k.knep ? [el('p', { class: 'knep' }, [el('span', { class: 'knep-rubrik', text: 'Minnesknep' }), k.knep])] : []));
+      lasText = k.h + '. ' + k.t.map(ren).join(' ') + (k.knep ? ' Minnesknep: ' + k.knep : '');
+    }
+    const sista = i === d.kort.length - 1;
+    show([
+      el('div', { class: 'top' }, [
+        el('button', { class: 'x', type: 'button', 'aria-label': 'Stäng korten', onclick: function () { delSida(d); } }, '×'),
+        el('span', { class: 'bar' }, el('i', { style: 'width:' + Math.round(100 * (i + 1) / d.kort.length) + '%' })),
+        el('span', { class: 'count', text: (i + 1) + ' / ' + d.kort.length })
+      ]),
+      kort,
+      lasKnapp(lasText),
+      el('div', { class: 'nav2' }, [
+        el('button', { class: 'btn btn-quiet', type: 'button', disabled: i === 0, onclick: function () { kortSida(d, i - 1); } }, 'Tillbaka'),
+        sista
+          ? el('button', { class: 'btn btn-go', type: 'button', onclick: function () { startRunda(d.rundor[0]); } }, 'Starta första rundan')
+          : el('button', { class: 'btn btn-go', type: 'button', onclick: function () { kortSida(d, i + 1); } }, 'Nästa kort')
+      ])
+    ]);
+  }
+
+  /* ───── Frågetyper. Varje funktion ritar svarsdelen och anropar klar(ratt) ───── */
+  const RITA = {
+    mc: function (q, klar) {
+      const opts = blanda(q.a.map(function (txt, i) { return { txt: txt, ratt: i === 0 }; }));
+      const kort = opts.length === 2 && opts.every(function (o) { return o.txt.length < 12; });
+      const box = el('div', { class: 'opts' + (kort ? ' two' : '') });
+      opts.forEach(function (o) {
+        o.b = el('button', { class: 'opt', type: 'button', onclick: function () {
+          opts.forEach(function (x) { x.b.disabled = true; if (x.ratt) { x.b.classList.add('ok'); x.b.append(el('span', { class: 'mark', text: 'Rätt' })); } });
+          if (!o.ratt) { o.b.classList.add('no'); o.b.append(el('span', { class: 'mark', text: 'Fel' })); }
+          klar(o.ratt);
+        } }, el('span', { text: mjuk(o.txt) }));
+        box.append(o.b);
+      });
+      return { nod: box, tips: 'Välj ett svar', las: q.q + ' ' + opts.map(function (o) { return o.txt; }).join('. ') };
+    },
+    tf: function (q, klar) {
+      const box = el('div', { class: 'opts two' });
+      [['Sant', true], ['Falskt', false]].forEach(function (p) {
+        const b = el('button', { class: 'opt', type: 'button', onclick: function () {
+          Array.prototype.forEach.call(box.children, function (x) { x.disabled = true; });
+          const ratt = p[1] === q.c;
+          b.classList.add(ratt ? 'ok' : 'no');
+          klar(ratt);
+        } }, el('span', { text: p[0] }));
+        box.append(b);
+      });
+      return { nod: box, tips: 'Sant eller falskt?', las: 'Sant eller falskt? ' + q.q };
+    },
+    multi: function (q, klar) {
+      const opts = blanda(q.a.map(function (txt, i) { return { txt: txt, ratt: i < q.n, vald: false }; }));
+      const box = el('div', { class: 'opts' });
+      const ratta = el('button', { class: 'btn btn-go', type: 'button', disabled: true, onclick: function () {
+        ratta.hidden = true;
+        let allt = true;
+        opts.forEach(function (o) {
+          o.b.disabled = true;
+          if (o.vald && o.ratt) { o.b.classList.add('ok'); o.b.append(el('span', { class: 'mark', text: 'Rätt' })); }
+          else if (o.vald && !o.ratt) { o.b.classList.remove('sel'); o.b.classList.add('no'); o.b.append(el('span', { class: 'mark', text: 'Fel' })); allt = false; }
+          else if (!o.vald && o.ratt) { o.b.classList.add('miss'); o.b.append(el('span', { class: 'mark', text: 'Den här också' })); allt = false; }
+        });
+        klar(allt);
+      } }, 'Rätta');
+      function uppdatera() {
+        const n = opts.filter(function (o) { return o.vald; }).length;
+        ratta.disabled = n !== q.n;
+        ratta.textContent = n === q.n ? 'Rätta' : 'Välj ' + TAL[q.n] + ' (' + n + ' av ' + q.n + ')';
+      }
+      opts.forEach(function (o) {
+        o.b = el('button', { class: 'opt', type: 'button', 'aria-pressed': 'false', onclick: function () {
+          o.vald = !o.vald; o.b.classList.toggle('sel', o.vald); o.b.setAttribute('aria-pressed', String(o.vald)); uppdatera();
+        } }, el('span', { text: mjuk(o.txt) }));
+        box.append(o.b);
+      });
+      uppdatera();
+      return { nod: el('div', { class: 'stack' }, [box, ratta]), tips: 'Välj ' + TAL[q.n], las: q.q + ' Välj ' + TAL[q.n] + '. ' + opts.map(function (o) { return o.txt; }).join('. ') };
+    },
+    match: function (q, klar) {
+      const V = q.par.map(function (p, i) { return { i: i, txt: p[0], sida: 'v' }; });
+      const H = blanda(q.par.map(function (p, i) { return { i: i, txt: p[1], sida: 'h' }; }));
+      let vald = null, fel = 0, kvar = q.par.length, nr = 0;
+      function tryck(o) {
+        if (vald && vald.sida === o.sida) {
+          vald.b.classList.remove('sel');
+          if (vald === o) { vald = null; return; }
+          vald = o; o.b.classList.add('sel'); return;
+        }
+        if (!vald) { vald = o; o.b.classList.add('sel'); return; }
+        const a = vald; a.b.classList.remove('sel'); vald = null;
+        if (a.i === o.i) {
+          nr++; kvar--;
+          [a, o].forEach(function (x) { x.b.classList.add('ok'); x.b.disabled = true; x.b.append(el('span', { class: 'mark', text: nr })); });
+          if (!kvar) klar(fel <= 1);
+        } else { fel++; skak(a.b); skak(o.b); }
+      }
+      function kol(lista) {
+        return el('div', { class: 'stack' }, lista.map(function (o) {
+          o.b = el('button', { class: 'opt', type: 'button', onclick: function () { tryck(o); } }, el('span', { text: mjuk(o.txt) }));
+          return o.b;
+        }));
+      }
+      return { nod: el('div', { class: 'match' }, [kol(V), kol(H)]), tips: 'Para ihop. Tryck på en till vänster och sedan rätt till höger', las: q.q + ' ' + V.map(function (o) { return o.txt; }).join(', ') + '. Alternativ: ' + H.map(function (o) { return o.txt; }).join('. ') };
+    },
+    order: function (q, klar) {
+      let items = blanda(q.steg.map(function (txt, i) { return { i: i, txt: txt }; }));
+      if (items.every(function (o, k) { return o.i === k; })) items = items.reverse();
+      let nasta = 0, fel = 0;
+      const lagda = el('ol', { class: 'placed' });
+      const pool = el('div', { class: 'opts' });
+      items.forEach(function (o) {
+        o.b = el('button', { class: 'opt', type: 'button', onclick: function () {
+          if (o.i === nasta) {
+            nasta++; o.b.remove(); lagda.append(el('li', { text: o.txt }));
+            if (nasta === q.steg.length) klar(fel <= 1);
+          } else { fel++; skak(o.b); }
+        } }, el('span', { text: mjuk(o.txt) }));
+        pool.append(o.b);
+      });
+      return { nod: el('div', { class: 'stack' }, [lagda, pool]), tips: 'Tryck på det som kommer först, sedan nästa', las: q.q + ' ' + items.map(function (o) { return o.txt; }).join('. ') };
+    }
+  };
+
+  /* ───── En runda ───── */
+  const BEROM = ['Rätt!', 'Precis!', 'Snyggt!', 'Helt rätt!', 'Japp!', 'Där satt den!'];
+  function startRunda(r) { korRunda({ rubrik: 'Del ' + r.del.nr + ' · ' + r.namn, qs: r.q, runda: r, tillbaka: function () { delSida(r.del); } }); }
+
+  function korRunda(o) {
+    const ko = o.qs.slice(), total = ko.length, missat = {};
+    let klara = 0, fel = 0, svit = 0, basta = 0, xp = 0;
+    const nivStart = niva(S.xp).n;
+
+    function visa() {
+      if (!ko.length) return slut();
+      const q = ko[0];
+      const fbBox = el('div', { class: 'stack', 'aria-live': 'polite' });
+      const chipEl = el('span', { class: 'svit-chip', hidden: svit < 2, 'aria-label': svit + ' rätt i rad', html: ELD + svit });
+      const r = RITA[q.t](q, function (ratt) {
+        const forst = !missat[q.id];
+        if (ratt) { if (forst) delete S.miss[q.id]; svit++; basta = Math.max(basta, svit); const g = forst ? 10 + (svit >= 3 ? 5 : 0) : 5; xp += g; S.xp += g; }
+        else { if (forst) fel++; missat[q.id] = 1; S.miss[q.id] = 1; svit = 0; }
+        save();
+        const fest = ratt && svit >= 3 && (svit === 3 || svit % 5 === 0) ? svit : 0;
+        respons(ratt, fest);
+        chipEl.hidden = svit < 2; chipEl.innerHTML = ELD + svit; chipEl.setAttribute('aria-label', svit + ' rätt i rad'); if (ratt) bump(chipEl);
+        if (fest) konfetti(36);
+        const sista = ratt && ko.length === 1;
+        const nb = el('button', { class: 'btn btn-go', type: 'button', onclick: function () {
+          ko.shift(); if (ratt) klara++; else ko.push(q); visa();
+        } }, sista ? 'Se resultatet' : 'Nästa fråga');
+        fbBox.append(
+          el('div', { class: 'fb ' + (ratt ? 'ok' : 'no') }, [
+            fest ? el('p', { class: 'fest', html: ELD + ' ' + fest + ' rätt i rad!' + (fest >= 10 ? ' Ostoppbar.' : fest >= 5 ? ' Du är het!' : '') }) : null,
+            el('h3', { text: ratt ? BEROM[Math.floor(Math.random() * BEROM.length)] : 'Inte riktigt' }),
+            el('p', { text: q.why }),
+            !ratt && el('p', { class: 'small muted', text: 'Frågan kommer tillbaka en gång till.' })
+          ]),
+          nb
+        );
+        try { nb.focus({ preventScroll: true }); nb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* ok */ }
+      });
+      show([
+        el('div', { class: 'top' }, [
+          el('button', { class: 'x', type: 'button', 'aria-label': 'Avsluta rundan', onclick: o.tillbaka }, '×'),
+          el('span', { class: 'bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(klara), 'aria-label': 'Klara frågor' }, el('i', { style: 'width:' + Math.round(100 * klara / total) + '%' })),
+          chipEl,
+          el('span', { class: 'count', text: klara + ' / ' + total })
+        ]),
+        el('p', { class: 'eyebrow', text: o.rubrik }),
+        el('section', { class: 'q' }, [
+          el('p', { class: 'tips', text: r.tips }),
+          el('h2', { class: 'q-text', text: q.q }),
+          lasKnapp(r.las),
+          r.nod
+        ]),
+        fbBox
+      ]);
+    }
+
+    function slut() {
+      const st = fel === 0 ? 3 : fel <= 2 ? 2 : 1;
+      const fore = poang().mandat;
+      if (o.runda && st > (S.stars[o.runda.id] || 0)) S.stars[o.runda.id] = st;
+      const bonus = o.runda ? st * 10 : 10; xp += bonus; S.xp += bonus;
+      const nySvit = basta >= 3 && basta > (S.best.svit || 0); if (basta > (S.best.svit || 0)) S.best.svit = basta;
+      const nyDag = dagSvit();
+      dagKoll(); S.day.n++; save();
+      const efter = poang().mandat;
+      const nyNiva = niva(S.xp).n > nivStart;
+      const milstolpe = !o.runda ? null : fore < M.antal && efter >= M.antal ? 'Alla ' + M.antal + ' ' + M.enhet + '!' : fore < M.mal && efter >= M.mal ? M.malNamn.charAt(0).toUpperCase() + M.malNamn.slice(1) + '!' : null;
+      const idx = o.runda ? RUNDOR.indexOf(o.runda) : -1;
+      const nasta = idx >= 0 ? RUNDOR[idx + 1] : null;
+      const malKlart = S.day.n === DAGSMAL;
+      show([
+        el('section', { class: 'resultat' }, [
+          el('p', { class: 'eyebrow', text: o.rubrik }),
+          stjarnor(st, true),
+          el('h1', { text: st === 3 ? 'Alla rätt på första försöket!' : st === 2 ? 'Bra jobbat! Nästan felfritt.' : 'Rundan är klar!' }),
+          el('p', { text: st === 3 ? 'Du klarade ' + total + ' frågor utan en enda miss.' : 'Du rättade till ' + fel + ' ' + (fel === 1 ? 'miss' : 'missar') + ' och klarade alla ' + total + ' frågor till slut.' + (st === 1 ? ' Missarna kommer tillbaka tills de sitter.' : '') }),
+          milstolpe ? el('div', { class: 'milstolpe' }, [el('h2', { text: milstolpe }), el('p', { text: efter >= M.antal ? 'Du har vunnit allt. Du kan det här!' : 'Du har passerat ' + M.mal + ' ' + M.enhet + '. Nu tar vi resten.' })]) : null,
+          o.runda && efter > fore ? el('div', { class: 'riksdag', html: riksdagSvg(efter, fore), role: 'img', 'aria-label': M.bild + '. ' + efter + ' av ' + M.antal + ' är fyllda.' }) : null,
+          o.runda && efter > fore ? el('p', { class: 'mandat', html: '+' + (efter - fore) + ' ' + M.enhet + '. Nu har du <b>' + efter + '</b> av ' + M.antal + '.' }) : null,
+          vinster(xp, basta, nySvit, nyDag, nyNiva),
+          malRad(),
+          malKlart ? el('p', { class: 'small', text: 'Dagens mål är klart. Ta en paus: res dig, drick lite vatten. Du har gjort det bra.' }) : null
+        ]),
+        nasta ? el('button', { class: 'btn btn-go', type: 'button', onclick: function () { startRunda(nasta); } }, [el('span', { text: 'Nästa runda' }), el('small', { text: 'Del ' + nasta.del.nr + ' · ' + nasta.namn })]) : null,
+        st < 3 && o.runda ? el('button', { class: 'btn btn-quiet', type: 'button', onclick: function () { startRunda(o.runda); } }, 'Kör om rundan för tre stjärnor') : null,
+        !o.runda ? el('button', { class: 'btn btn-go', type: 'button', onclick: blandat }, 'Ett blandat prov till') : null,
+        el('button', { class: 'btn btn-quiet', type: 'button', onclick: hem }, 'Till startsidan')
+      ]);
+      if (st === 3 || malKlart || nyNiva || milstolpe) { konfetti(milstolpe ? 140 : 70); respons(true, true); }
+    }
+    visa();
+  }
+
+  /* ───── Snabbrunda: så många rätt som möjligt på 60 sekunder. Bara snabba frågetyper. ───── */
+  const BLITZ = ALLA.filter(function (q) { return q.t === 'mc' || q.t === 'tf'; });
+  const BLITZTID = 60;
+  function snabbrunda() {
+    let ko = blanda(BLITZ), ratt = 0, svar = 0, svit = 0, basta = 0, xp = 0, slut = false;
+    const nivStart = niva(S.xp).n, slutar = Date.now() + BLITZTID * 1000;
+    const fyll = el('i', { style: 'width:100%' });
+    const tid = el('span', { class: 'count', text: BLITZTID + ' s' });
+    const poangEl = el('span', { class: 'svit-chip', 'aria-live': 'polite', html: BLIXT + '0' });
+    const top = el('div', { class: 'top' }, [el('button', { class: 'x', type: 'button', 'aria-label': 'Avsluta snabbrundan', onclick: hem }, '×'), el('span', { class: 'bar blitz' }, fyll), poangEl, tid]);
+    const yta = el('div', { class: 'stack' });
+    show([top, el('p', { class: 'eyebrow', text: 'Snabbrunda · så många rätt du hinner' }), yta]);
+    const timer = setInterval(function () {
+      if (!top.isConnected) return clearInterval(timer);
+      const kvar = Math.max(0, slutar - Date.now());
+      fyll.style.width = (100 * kvar / (BLITZTID * 1000)) + '%';
+      tid.textContent = Math.ceil(kvar / 1000) + ' s';
+      top.classList.toggle('brad', kvar <= 10000);
+      if (!kvar) { clearInterval(timer); slut = true; klar(); }
+    }, 200);
+    function nasta() {
+      if (slut || !top.isConnected) return;
+      if (!ko.length) ko = blanda(BLITZ);
+      const q = ko.shift();
+      const r = RITA[q.t](q, function (ok) {
+        svar++;
+        if (ok) { ratt++; svit++; basta = Math.max(basta, svit); const g = 10 + (svit >= 3 ? 5 : 0); xp += g; S.xp += g; delete S.miss[q.id]; }
+        else { svit = 0; S.miss[q.id] = 1; }
+        save(); respons(ok, ok && svit >= 5 && svit % 5 === 0);
+        poangEl.innerHTML = BLIXT + ratt; if (ok) bump(poangEl);
+        setTimeout(nasta, ok ? 350 : 1100);
+      });
+      yta.replaceChildren(el('section', { class: 'q' }, [el('h2', { class: 'q-text', text: q.q }), r.nod]));
+    }
+    function klar() {
+      const forra = S.best.blitz || 0, rekord = ratt > forra;
+      if (rekord) S.best.blitz = ratt;
+      const nySvit = basta >= 3 && basta > (S.best.svit || 0); if (basta > (S.best.svit || 0)) S.best.svit = basta;
+      const nyDag = svar ? dagSvit() : false;
+      if (ratt) { dagKoll(); S.day.n++; }
+      save();
+      show([
+        el('section', { class: 'resultat' }, [
+          el('p', { class: 'eyebrow', text: 'Snabbrunda' }),
+          el('p', { class: 'blitz-tal', text: ratt }),
+          el('h1', { text: rekord ? (forra ? 'Nytt rekord!' : 'Ditt första rekord!') : ratt ? ratt + ' rätt på ' + BLITZTID + ' sekunder' : 'Tiden tog slut' }),
+          el('p', { text: svar ? ratt + ' av ' + svar + ' rätt. ' + (rekord ? (forra ? 'Förra rekordet var ' + forra + '.' : 'Nu har du något att slå.') : 'Ditt rekord är ' + forra + '. ' + (forra - ratt <= 2 ? 'Du var nära!' : 'Kör igen!')) : 'Svara så snabbt du kan nästa gång.' }),
+          svar > ratt ? el('p', { class: 'small muted', text: 'Missarna väntar i Träna på missar.' }) : null,
+          vinster(xp, basta, nySvit, nyDag, niva(S.xp).n > nivStart),
+          malRad()
+        ]),
+        el('button', { class: 'btn btn-go', type: 'button', onclick: snabbrunda }, S.best.blitz ? 'Kör igen och slå ' + S.best.blitz : 'Kör igen'),
+        el('button', { class: 'btn btn-quiet', type: 'button', onclick: hem }, 'Till startsidan')
+      ]);
+      if (rekord) { konfetti(); respons(true, true); }
+    }
+    nasta();
+  }
+
+  /* ───── Förklara själv: instuderingsfrågorna med facit ───── */
+  function forklaraSida(lista, i, tillbaka) {
+    if (i >= lista.length) {
+      const kan = lista.filter(function (f) { return S.ex[f.id] === 2; }).length;
+      dagSvit(); save();
+      show([
+        el('section', { class: 'resultat' }, [
+          el('p', { class: 'eyebrow', text: 'Förklara själv' }),
+          el('h1', { text: kan === lista.length ? 'Du kan alla!' : 'Bra tränat!' }),
+          el('p', { text: 'Du kan ' + kan + ' av ' + lista.length + ' frågor. De andra kommer först nästa gång.' })
+        ]),
+        el('button', { class: 'btn btn-go', type: 'button', onclick: tillbaka }, 'Klar')
+      ]);
+      if (kan === lista.length) konfetti();
+      return;
+    }
+    const f = lista[i];
+    const facit = el('div', { class: 'stack', hidden: true });
+    const visaBtn = el('button', { class: 'btn btn-go', type: 'button', onclick: function () {
+      visaBtn.hidden = true; facit.hidden = false;
+      try { facit.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* ok */ }
+    } }, 'Visa facit');
+
+    facit.append(
+      el('section', { class: 'q' }, [
+        el('h3', { text: 'Bocka i det du fick med' }),
+        el('div', { class: 'stack' }, f.punkter.map(function (p, k) {
+          const id = 'chk-' + f.id + '-' + k;
+          return el('label', { class: 'check', for: id }, [el('input', { type: 'checkbox', id: id }), el('span', { text: p })]);
+        })),
+        el('div', { class: 'atip' }, [el('span', { class: 'knep-rubrik', text: 'Så lyfter du svaret mot A' }), el('p', { text: f.a })]),
+        lasKnapp(f.punkter.join(' ') + ' Så lyfter du svaret mot A: ' + f.a)
+      ]),
+      el('h3', { text: 'Hur gick det?' }),
+      el('div', { class: 'betyg' }, [['Kunde det', 2, 'btn-go'], ['Nästan', 1, 'btn-sun'], ['Inte än', 0, 'btn-quiet']].map(function (b) {
+        return el('button', { class: 'btn ' + b[2], type: 'button', onclick: function () { S.ex[f.id] = b[1]; S.xp += b[1] * 5; save(); forklaraSida(lista, i + 1, tillbaka); } }, b[0]);
+      }))
+    );
+
+    show([
+      el('div', { class: 'top' }, [
+        el('button', { class: 'x', type: 'button', 'aria-label': 'Avsluta', onclick: tillbaka }, '×'),
+        el('span', { class: 'bar' }, el('i', { style: 'width:' + Math.round(100 * i / lista.length) + '%' })),
+        el('span', { class: 'count', text: (i + 1) + ' / ' + lista.length })
+      ]),
+      el('p', { class: 'eyebrow', text: 'Del ' + f.del.nr + (f.extra ? ' · Extrafråga ur begreppslistan' : ' · Förklara själv') }),
+      el('section', { class: 'q' }, [
+        el('h2', { class: 'q-text', text: f.q }),
+        lasKnapp(f.q),
+        el('p', { class: 'small muted', text: 'Säg svaret högt, som om du förklarar för en kompis. Följ receptet:' }),
+        el('ol', { class: 'recept' }, ['1 Rätt begrepp', '2 Vad det betyder', '3 Ett exempel', '4 Varför'].map(function (t) { return el('li', { text: t }); }))
+      ]),
+      visaBtn,
+      facit
+    ]);
+  }
+
+  hem();
+})();
+
+</script>
